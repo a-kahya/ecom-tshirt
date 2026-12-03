@@ -9,19 +9,7 @@
 </head>
 <body class="legal-page">
 
-    <header class="navbar">
-        <a href="{{ route('accueil') }}" class="logo">Tee<span>Shop</span></a>
-
-        <nav>
-            <ul class="nav-links">
-                @foreach ($categories as $category)
-                    <li><a href="{{ route('categorie', $category) }}">{{ $category->description }}</a></li>
-                @endforeach
-                @include('partials.compte')
-                <li><a href="{{ route('panier') }}" class="cart">Panier</a></li>
-            </ul>
-        </nav>
-    </header>
+    @include('partials.header')
 
     <main class="connexion">
         <h1 class="legal-titre">Mon profil</h1>
@@ -95,12 +83,7 @@
         </form>
     </main>
 
-    <footer class="footer">
-        <div class="footer-bas">
-            @include('partials.footer-legal')
-            <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-        </div>
-    </footer>
+    @include('partials.footer')
 
     @include('partials.cookie-banner')
 </body>
