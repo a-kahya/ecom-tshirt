@@ -2,6 +2,7 @@
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\ProfilController;
@@ -24,10 +25,40 @@ Route::get(
 )->name('categorie');
 
 
-// Panier
+// Panier (US8) : gardé en session (accessible aux visiteurs) sous la forme [id du produit => quantité]
 Route::get('/panier', function () {
-    return view('panier');
+    $quantites = session('panier', []);
+
+    $lignes = Product::with('category')->whereIn('id', array_keys($quantites))->get()
+        ->map(fn (Product $product) => [
+            'product' => $product,
+            'quantite' => $quantites[$product->id],
+            'total' => $product->prix * $quantites[$product->id],
+        ]);
+
+    return view('panier', [
+        'lignes' => $lignes,
+        'total' => $lignes->sum('total'),
+        'categories' => Category::all(),
+    ]);
 })->name('panier');
+
+// Panier : ajouter ou retirer un exemplaire d'un produit déjà présent ; à zéro, il sort du panier
+Route::patch('/panier/{product}', function (Request $request, Product $product) {
+    $panier = session('panier', []);
+
+    if (isset($panier[$product->id])) {
+        $panier[$product->id] += $request->input('operation') === 'plus' ? 1 : -1;
+
+        if ($panier[$product->id] < 1) {
+            unset($panier[$product->id]);
+        }
+
+        session(['panier' => $panier]);
+    }
+
+    return redirect()->route('panier');
+})->name('panier.quantite');
 
 
 // Détail d'un produit (US3)
