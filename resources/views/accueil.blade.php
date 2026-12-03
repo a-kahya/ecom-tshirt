@@ -9,29 +9,7 @@
 </head>
 <body>
 
-    <header class="navbar">
-        <a href="{{ route('accueil') }}" class="logo">Tee<span>Shop</span></a>
-
-        <nav>
-            <ul class="nav-links">
-                @foreach ($categories as $category)
-                    <li><a href="{{ route('categorie', $category) }}">{{ $category->description }}</a></li>
-                @endforeach
-                @include('partials.compte')
-                <li>
-                    <a href="{{ route('panier') }}" class="cart">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
-                        </svg>
-                        Panier
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    @include('partials.header')
 
 @if ($featured)
     <section class="hero">
@@ -62,7 +40,11 @@
                 <div class="articles">
                     @foreach ($category->products->take(3) as $product)
                         <a href="{{ route('produit', $product) }}" class="article">
-                            <img src="{{ asset($product->image) }}" alt="{{ $product->nom }}">
+                            <span class="article-photo">
+                                <img src="{{ asset($product->image) }}" alt="{{ $product->nom }}">
+                            </span>
+                            <p class="article-marque">{{ $product->marque }}</p>
+                            <p class="article-nom">{{ $product->nom }}</p>
                             <p class="article-prix">{{ number_format($product->prix, 2, ',', ' ') }} €</p>
                         </a>
                     @endforeach
@@ -75,37 +57,7 @@
     @endforeach
 </main>
 
-<footer class="footer">
-    <div class="footer-contenu">
-        <div class="footer-marque">
-            <a href="{{ route('accueil') }}" class="footer-logo">Tee<span>Shop</span></a>
-            <p class="footer-slogan">Nouvelle tendance, nouveau vous.</p>
-        </div>
-
-        <nav class="footer-colonne">
-            <h3 class="footer-titre">Boutique</h3>
-            <ul>
-                @foreach ($categories as $category)
-                    <li><a href="{{ route('categorie', $category) }}">{{ $category->description }}</a></li>
-                @endforeach
-            </ul>
-        </nav>
-
-        <div class="footer-colonne">
-            <h3 class="footer-titre">Contact</h3>
-            <address class="footer-adresse">
-                <a href="mailto:contact@teeshop.example">contact@teeshop.example</a>
-                <span>12 rue des Tisserands</span>
-                <span>1000 Bruxelles, Belgique</span>
-            </address>
-        </div>
-    </div>
-
-    <div class="footer-bas">
-        @include('partials.footer-legal')
-        <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-    </div>
-</footer>
+    @include('partials.footer')
     @include('partials.cookie-banner')
 </body>
 </html>

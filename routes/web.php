@@ -36,9 +36,21 @@ Route::get('/panier', function () {
             'total' => $product->prix * $quantites[$product->id],
         ]);
 
+    // Suggestions : produits des mêmes rayons que le panier, en alternant les rayons, sans ceux déjà choisis
+    $suggestions = Product::whereIn('category_id', $lignes->pluck('product.category_id')->unique())
+        ->whereNotIn('id', array_keys($quantites))
+        ->orderBy('id')
+        ->get()
+        ->groupBy('category_id')
+        ->flatMap(fn ($rayon) => $rayon->values()->map(fn ($produit, $rang) => compact('rang', 'produit')))
+        ->sortBy('rang')
+        ->pluck('produit')
+        ->take(4);
+
     return view('panier', [
         'lignes' => $lignes,
         'total' => $lignes->sum('total'),
+        'suggestions' => $suggestions,
         'categories' => Category::all(),
     ]);
 })->name('panier');
@@ -66,7 +78,7 @@ Route::post('/panier/{product}', function (Product $product) {
     $panier[$product->id] = ($panier[$product->id] ?? 0) + 1;
     session(['panier' => $panier]);
 
-    return redirect()->route('panier');
+    return redirect()->route('panier')->with('ajout', $product->nom . ' a été ajouté à votre panier.');
 })->name('panier.ajouter');
 
 
@@ -74,6 +86,8 @@ Route::post('/panier/{product}', function (Product $product) {
 Route::get('/produit/{product}', function (Product $product) {
     return view('produit', [
         'product' => $product->load('category'),
+        'similaires' => Product::where('category_id', $product->category_id)
+            ->whereKeyNot($product->id)->take(4)->get(),
         'categories' => Category::all(),
     ]);
 })->name('produit');

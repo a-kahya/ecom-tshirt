@@ -9,19 +9,7 @@
 </head>
 <body class="legal-page">
 
-    <header class="navbar">
-        <a href="{{ route('accueil') }}" class="logo">Tee<span>Shop</span></a>
-
-        <nav>
-            <ul class="nav-links">
-                @foreach ($categories as $category)
-                    <li><a href="{{ route('categorie', $category) }}">{{ $category->description }}</a></li>
-                @endforeach
-                @include('partials.compte')
-                <li><a href="{{ route('panier') }}" class="cart">Panier</a></li>
-            </ul>
-        </nav>
-    </header>
+    @include('partials.header')
 
     @php($nombre = $lignes->sum('quantite'))
 
@@ -35,6 +23,10 @@
     </section>
 
     <main class="panier">
+        @if (session('ajout'))
+            <p class="panier-message" role="status">{{ session('ajout') }}</p>
+        @endif
+
         @if ($lignes->isEmpty())
             <div class="panier-vide">
                 <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -119,14 +111,11 @@
                 @endguest
             </section>
         @endif
+
+        @include('partials.rangee-produits', ['titre' => 'Vous aimerez aussi', 'produits' => $suggestions, 'montrerRayon' => true])
     </main>
 
-    <footer class="footer">
-        <div class="footer-bas">
-            @include('partials.footer-legal')
-            <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-        </div>
-    </footer>
+    @include('partials.footer')
 
     @include('partials.cookie-banner')
 </body>
