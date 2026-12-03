@@ -136,7 +136,7 @@
     </section>
 
     <main class="categories">
-        <a href="{{ route('accueil') }}" class="retour">← Retour à l'accueil</a>
+        <a href="{{ route('accueil') }}" class="retour">Retour à l'accueil</a>
 
         @if ($products->isEmpty())
             <div class="aucun-produit">

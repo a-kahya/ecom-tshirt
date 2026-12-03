@@ -987,3 +987,29 @@
   font-weight: 700;
   color: #0b1f4d;
 }
+
+/* ajout au panier sur la fiche produit (US9) */
+.produit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.produit-actions form {
+  margin: 0;
+}
+
+.produit-ajouter {
+  border: 0;
+  cursor: pointer;
+}
+
+.produit-retour {
+  color: #0b1f4d;
+  font-weight: 500;
+}
+
+.produit-retour:hover {
+  text-decoration: underline;
+}

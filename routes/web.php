@@ -60,6 +60,15 @@ Route::patch('/panier/{product}', function (Request $request, Product $product) 
     return redirect()->route('panier');
 })->name('panier.quantite');
 
+// Ajout au panier (US9) : depuis la fiche produit ; s'il y est déjà, sa quantité augmente de 1
+Route::post('/panier/{product}', function (Product $product) {
+    $panier = session('panier', []);
+    $panier[$product->id] = ($panier[$product->id] ?? 0) + 1;
+    session(['panier' => $panier]);
+
+    return redirect()->route('panier');
+})->name('panier.ajouter');
+
 
 // Détail d'un produit (US3)
 Route::get('/produit/{product}', function (Product $product) {

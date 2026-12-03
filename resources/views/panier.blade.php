@@ -59,7 +59,7 @@
                         </a>
 
                         <div class="panier-infos">
-                            <p class="panier-marque">{{ $ligne['product']->marque }} · {{ $ligne['product']->category->description }}</p>
+                            <p class="panier-marque">{{ $ligne['product']->marque }}, {{ $ligne['product']->category->description }}</p>
                             <a href="{{ route('produit', $ligne['product']) }}" class="panier-nom">{{ $ligne['product']->nom }}</a>
 
                             <dl class="panier-chiffres">
@@ -96,7 +96,7 @@
             </ul>
 
             <section class="panier-ticket" aria-label="Total du panier">
-                <p class="panier-ticket-titre">Tee<span>Shop</span> · votre ticket</p>
+                <p class="panier-ticket-titre">Tee<span>Shop</span>, votre ticket</p>
 
                 @foreach ($lignes as $ligne)
                     <p class="panier-ticket-ligne">

@@ -17,7 +17,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
+            gap: 24px;
             margin-bottom: 32px;
             font-size: 0.9rem;
             color: #6b7280;
@@ -163,9 +163,7 @@
     <main class="categories">
         <nav class="fil-ariane" aria-label="Fil d'Ariane">
             <a href="{{ route('accueil') }}">Accueil</a>
-            <span>›</span>
             <a href="{{ route('categorie', $product->category) }}">{{ $product->category->description }}</a>
-            <span>›</span>
             <span class="courant">{{ $product->nom }}</span>
         </nav>
 
@@ -199,9 +197,16 @@
                     </div>
                 </dl>
 
-                <a href="{{ route('categorie', $product->category) }}" class="hero-btn">
-                    ← Retour à {{ $product->category->description }}
-                </a>
+                <div class="produit-actions">
+                    <form method="POST" action="{{ route('panier.ajouter', $product) }}">
+                        @csrf
+                        <button type="submit" class="hero-btn produit-ajouter">Ajouter au panier</button>
+                    </form>
+
+                    <a href="{{ route('categorie', $product->category) }}" class="produit-retour">
+                        Retour à {{ $product->category->description }}
+                    </a>
+                </div>
             </div>
         </article>
     </main>
