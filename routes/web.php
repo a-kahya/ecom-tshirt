@@ -2,10 +2,10 @@
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\ProfilController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 // Page d'accueil (US1)
@@ -26,16 +26,69 @@ Route::get(
 )->name('categorie');
 
 
-// Panier
+// Panier (US8) : gardé en session (accessible aux visiteurs) sous la forme [id du produit => quantité]
 Route::get('/panier', function () {
-    return view('panier');
+    $quantites = session('panier', []);
+
+    $lignes = Product::with('category')->whereIn('id', array_keys($quantites))->get()
+        ->map(fn (Product $product) => [
+            'product' => $product,
+            'quantite' => $quantites[$product->id],
+            'total' => $product->prix * $quantites[$product->id],
+        ]);
+
+    // Suggestions : produits des mêmes rayons que le panier, en alternant les rayons, sans ceux déjà choisis
+    $suggestions = Product::whereIn('category_id', $lignes->pluck('product.category_id')->unique())
+        ->whereNotIn('id', array_keys($quantites))
+        ->orderBy('id')
+        ->get()
+        ->groupBy('category_id')
+        ->flatMap(fn ($rayon) => $rayon->values()->map(fn ($produit, $rang) => compact('rang', 'produit')))
+        ->sortBy('rang')
+        ->pluck('produit')
+        ->take(4);
+
+    return view('panier', [
+        'lignes' => $lignes,
+        'total' => $lignes->sum('total'),
+        'suggestions' => $suggestions,
+        'categories' => Category::all(),
+    ]);
 })->name('panier');
+
+// Panier : ajouter ou retirer un exemplaire d'un produit déjà présent ; à zéro, il sort du panier
+Route::patch('/panier/{product}', function (Request $request, Product $product) {
+    $panier = session('panier', []);
+
+    if (isset($panier[$product->id])) {
+        $panier[$product->id] += $request->input('operation') === 'plus' ? 1 : -1;
+
+        if ($panier[$product->id] < 1) {
+            unset($panier[$product->id]);
+        }
+
+        session(['panier' => $panier]);
+    }
+
+    return redirect()->route('panier');
+})->name('panier.quantite');
+
+// Ajout au panier (US9) : depuis la fiche produit ; s'il y est déjà, sa quantité augmente de 1
+Route::post('/panier/{product}', function (Product $product) {
+    $panier = session('panier', []);
+    $panier[$product->id] = ($panier[$product->id] ?? 0) + 1;
+    session(['panier' => $panier]);
+
+    return redirect()->route('panier')->with('ajout', $product->nom . ' a été ajouté à votre panier.');
+})->name('panier.ajouter');
 
 
 // Détail d'un produit (US3)
 Route::get('/produit/{product}', function (Product $product) {
     return view('produit', [
         'product' => $product->load('category'),
+        'similaires' => Product::where('category_id', $product->category_id)
+            ->whereKeyNot($product->id)->take(4)->get(),
         'categories' => Category::all(),
     ]);
 })->name('produit');

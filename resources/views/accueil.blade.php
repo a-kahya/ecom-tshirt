@@ -9,7 +9,7 @@
 </head>
 <body>
 @include('partials.bandeau')
-@include('partials.navbar')
+@include('partials.header')
 
 @if ($featured)
     <section class="hero">
@@ -40,7 +40,11 @@
                 <div class="articles">
                     @foreach ($category->products->take(3) as $product)
                         <a href="{{ route('produit', $product) }}" class="article">
-                            <img src="{{ asset($product->image) }}" alt="{{ $product->nom }}">
+                            <span class="article-photo">
+                                <img src="{{ asset($product->image) }}" alt="{{ $product->nom }}">
+                            </span>
+                            <p class="article-marque">{{ $product->marque }}</p>
+                            <p class="article-nom">{{ $product->nom }}</p>
                             <p class="article-prix">{{ number_format($product->prix, 2, ',', ' ') }} €</p>
                         </a>
                     @endforeach
@@ -53,37 +57,7 @@
     @endforeach
 </main>
 @include('partials.newsletter')
-<footer class="footer">
-    <div class="footer-contenu">
-        <div class="footer-marque">
-            <a href="{{ route('accueil') }}" class="footer-logo">Tee<span>Shop</span></a>
-            <p class="footer-slogan">Nouvelle tendance, nouveau vous.</p>
-        </div>
-
-        <nav class="footer-colonne">
-            <h3 class="footer-titre">Boutique</h3>
-            <ul>
-                @foreach ($categories as $category)
-                    <li><a href="{{ route('categorie', $category) }}">{{ $category->description }}</a></li>
-                @endforeach
-            </ul>
-        </nav>
-
-        <div class="footer-colonne">
-            <h3 class="footer-titre">Contact</h3>
-            <address class="footer-adresse">
-                <a href="mailto:contact@teeshop.example">contact@teeshop.example</a>
-                <span>12 rue des Tisserands</span>
-                <span>1000 Bruxelles, Belgique</span>
-            </address>
-        </div>
-    </div>
-
-    <div class="footer-bas">
-        @include('partials.footer-legal')
-        <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-    </div>
-</footer>
+    @include('partials.footer')
     @include('partials.cookie-banner')
 </body>
 </html>

@@ -876,3 +876,535 @@
     flex-direction: column;
   }
 }
+/* panier (US8) */
+.panier-bandeau {
+  background-color: #e8edf7;
+  padding: 36px 24px;
+  text-align: center;
+  color: #0b1f4d;
+}
+
+.panier-bandeau h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.panier-bandeau p {
+  color: #4b5563;
+}
+
+.panier {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 24px;
+  color: #1f2937;
+}
+
+/* une carte par produit */
+.panier-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 280px));
+  justify-content: center;
+  gap: 28px;
+}
+
+.panier-carte {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.panier-carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(11, 31, 77, 0.12);
+}
+
+.panier-photo {
+  position: relative;
+  display: block;
+  background-color: #f3f4f6;
+}
+
+.panier-photo img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+}
+
+.panier-pastille {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 44px;
+  padding: 8px 10px;
+  text-align: center;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #0b1f4d;
+  border-radius: 999px;
+}
+
+.panier-infos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+}
+
+.panier-marque {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.panier-nom {
+  font-weight: 700;
+  color: #0b1f4d;
+  margin-bottom: 12px;
+}
+
+.panier-nom:hover {
+  text-decoration: underline;
+}
+
+.panier-chiffres {
+  margin-top: auto;
+}
+
+.panier-chiffres div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 0.95rem;
+}
+
+.panier-chiffres dt {
+  color: #6b7280;
+}
+
+.panier-chiffres .panier-chiffre-total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  font-weight: 700;
+  color: #0b1f4d;
+}
+
+.panier-chiffre-total dt {
+  color: #0b1f4d;
+}
+
+/* total présenté comme un ticket de caisse */
+.panier-ticket {
+  position: relative;
+  max-width: 520px;
+  margin: 48px auto 0;
+  padding: 28px 28px 24px;
+  background-color: #0b1f4d;
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+.panier-ticket::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: linear-gradient(-45deg, transparent 7px, #0b1f4d 0) 0 0 / 14px 100%,
+    linear-gradient(45deg, transparent 7px, #0b1f4d 0) 0 0 / 14px 100%;
+  background-repeat: repeat-x;
+}
+
+.panier-ticket-titre {
+  text-align: center;
+  font-weight: 700;
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+}
+
+.panier-ticket-titre span {
+  font-weight: 300;
+}
+
+.panier-ticket-ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.95rem;
+}
+
+.panier-points {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted rgba(255, 255, 255, 0.35);
+}
+
+.panier-ticket-ligne span:last-child {
+  white-space: nowrap;
+}
+
+.panier-ticket-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.35);
+}
+
+.panier-ticket-total strong {
+  font-size: 2rem;
+  white-space: nowrap;
+}
+
+.panier-invite {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cbd5f0;
+}
+
+.panier-invite a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* panier vide */
+.panier-vide {
+  padding: 48px 24px;
+  text-align: center;
+  color: #0b1f4d;
+  border: 2px dashed #b6c2dd;
+  border-radius: 24px;
+}
+
+.panier-vide svg {
+  margin: 0 auto 12px;
+}
+
+.panier-vide h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.panier-vide p {
+  color: #6b7280;
+}
+
+.panier-raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.panier-raccourcis a {
+  padding: 10px 22px;
+  color: #ffffff;
+  background-color: #0b1f4d;
+  border-radius: 999px;
+}
+
+/* boutons + / − / corbeille */
+.panier-chiffres .panier-chiffre-quantite {
+  align-items: center;
+}
+
+.panier-compteur {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 3px;
+  background-color: #e8edf7;
+  border-radius: 999px;
+}
+
+.panier-compteur button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #0b1f4d;
+  background-color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.panier-compteur button:hover {
+  color: #ffffff;
+  background-color: #0b1f4d;
+}
+
+.panier-compteur span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  color: #0b1f4d;
+}
+
+/* ajout au panier sur la fiche produit (US9) */
+.produit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.produit-actions form {
+  margin: 0;
+}
+
+.produit-ajouter {
+  border: 0;
+  cursor: pointer;
+}
+
+.produit-retour {
+  color: #0b1f4d;
+  font-weight: 500;
+}
+
+.produit-retour:hover {
+  text-decoration: underline;
+}
+
+/* améliorations de design */
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.navbar {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nav-principale {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px 32px;
+}
+
+.nav-links {
+  flex-wrap: wrap;
+}
+
+.nav-membre {
+  gap: 20px;
+  padding-left: 32px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.cart-compteur {
+  min-width: 22px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+  background-color: #0b1f4d;
+  border-radius: 999px;
+}
+
+.article-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.article-photo img {
+  transition: transform 0.4s ease;
+}
+
+.article:hover .article-photo img {
+  transform: scale(1.06);
+}
+
+.article-marque {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.article-nom {
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0b1f4d;
+}
+
+.article .article-prix {
+  margin-top: 2px;
+  font-size: 0.95rem;
+}
+
+.panier-message {
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  text-align: center;
+  font-weight: 600;
+  color: #166534;
+  background-color: #dcfce7;
+  border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+
+  .nav-principale {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 10px 18px;
+  }
+
+  .nav-membre {
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .categorie-ligne {
+    flex-direction: column;
+  }
+
+  .articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+/* pied de page : une colonne sur téléphone, sans débordement */
+@media (max-width: 700px) {
+  .footer-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    text-align: center;
+  }
+
+  .footer-adresse {
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* tableaux des pages légales : défilement horizontal sur téléphone */
+@media (max-width: 700px) {
+  .legal-table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+}
+
+/* rangées de produits suggérés */
+.rangee {
+  margin-top: 64px;
+}
+
+.rangee-titre {
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0b1f4d;
+}
+
+.rangee-grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* connexion et inscription en deux colonnes */
+.auth-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.auth-page .connexion {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.vitrine {
+  position: sticky;
+  top: 24px;
+  padding: 32px;
+  text-align: center;
+  color: #0b1f4d;
+  background-color: #e8edf7;
+  border-radius: 24px;
+}
+
+.vitrine img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  border-radius: 16px;
+}
+
+.vitrine-slogan {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.vitrine a {
+  color: #0b1f4d;
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .rangee-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vitrine {
+    display: none;
+  }
+}

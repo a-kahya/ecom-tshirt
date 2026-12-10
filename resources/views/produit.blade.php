@@ -17,7 +17,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
+            gap: 24px;
             margin-bottom: 32px;
             font-size: 0.9rem;
             color: #6b7280;
@@ -137,14 +137,12 @@
 <body>
 
 @include('partials.bandeau')
-@include('partials.navbar')
+@include('partials.header')
 
     <main class="categories">
         <nav class="fil-ariane" aria-label="Fil d'Ariane">
             <a href="{{ route('accueil') }}">Accueil</a>
-            <span>›</span>
             <a href="{{ route('categorie', $product->category) }}">{{ $product->category->description }}</a>
-            <span>›</span>
             <span class="courant">{{ $product->nom }}</span>
         </nav>
 
@@ -178,44 +176,23 @@
                     </div>
                 </dl>
 
-                <a href="{{ route('categorie', $product->category) }}" class="hero-btn">
-                    ← Retour à {{ $product->category->description }}
-                </a>
+                <div class="produit-actions">
+                    <form method="POST" action="{{ route('panier.ajouter', $product) }}">
+                        @csrf
+                        <button type="submit" class="hero-btn produit-ajouter">Ajouter au panier</button>
+                    </form>
+
+                    <a href="{{ route('categorie', $product->category) }}" class="produit-retour">
+                        Retour à {{ $product->category->description }}
+                    </a>
+                </div>
             </div>
         </article>
+
+        @include('partials.rangee-produits', ['titre' => 'Dans la même catégorie', 'produits' => $similaires])
     </main>
-@include('partials.newsletter')
-    <footer class="footer">
-        <div class="footer-contenu">
-            <div class="footer-marque">
-                <a href="{{ route('accueil') }}" class="footer-logo">Tee<span>Shop</span></a>
-                <p class="footer-slogan">Nouvelle tendance, nouveau vous.</p>
-            </div>
 
-            <nav class="footer-colonne">
-                <h3 class="footer-titre">Boutique</h3>
-                <ul>
-                    @foreach ($categories as $cat)
-                        <li><a href="{{ route('categorie', $cat) }}">{{ $cat->description }}</a></li>
-                    @endforeach
-                </ul>
-            </nav>
-
-            <div class="footer-colonne">
-                <h3 class="footer-titre">Contact</h3>
-                <address class="footer-adresse">
-                    <a href="mailto:contact@teeshop.example">contact@teeshop.example</a>
-                    <span>12 rue des Tisserands</span>
-                    <span>1000 Bruxelles, Belgique</span>
-                </address>
-            </div>
-        </div>
-
-        <div class="footer-bas">
-            @include('partials.footer-legal')
-            <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-        </div>
-    </footer>
+    @include('partials.footer')
     @include('partials.cookie-banner')
 </body>
 </html>

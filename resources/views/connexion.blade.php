@@ -8,8 +8,11 @@
     @vite('resources/js/app.js')
 </head>
 <body class="legal-page">
-    @include('partials.bandeau')
-    @include('partials.navbar')
+
+    @include('partials.header')
+
+    <div class="auth-page">
+    @include('partials.vitrine')
 
     <main class="connexion">
         <h1 class="legal-titre">Connexion</h1>
@@ -37,13 +40,9 @@
         </form>
         <p class="connexion-alt">Pas encore de compte ? <a href="{{ route('inscription') }}">S'inscrire</a></p>
     </main>
-@include('partials.newsletter')
-    <footer class="footer">
-        <div class="footer-bas">
-            @include('partials.footer-legal')
-            <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-        </div>
-    </footer>
+</div>
+
+    @include('partials.footer')
 
     @include('partials.cookie-banner')
 </body>

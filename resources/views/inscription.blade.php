@@ -8,8 +8,11 @@
     @vite('resources/js/app.js')
 </head>
 <body class="legal-page">
-    @include('partials.bandeau')
-    @include('partials.navbar')
+
+    @include('partials.header')
+
+    <div class="auth-page">
+    @include('partials.vitrine')
 
     <main class="connexion">
         <h1 class="legal-titre">Inscription</h1>
@@ -46,7 +49,7 @@
                 <div class="meter-piste"><div class="meter-barre"></div></div>
                 <p class="meter-texte"></p>
             </div>
-            <p class="connexion-aide">Au moins une majuscule, un chiffre et un caractère spécial.</p>
+            <p class="connexion-aide">Au moins 8 caractères, avec une majuscule, un chiffre et un caractère spécial.</p>
             @error('password')
                 <p class="connexion-erreur" role="alert">{{ $message }}</p>
             @enderror
@@ -56,13 +59,9 @@
 
         <p class="connexion-alt">Déjà inscrit ? <a href="{{ route('connexion') }}">Se connecter</a></p>
     </main>
-@include('partials.newsletter')
-    <footer class="footer">
-        <div class="footer-bas">
-            @include('partials.footer-legal')
-            <p>© {{ date('Y') }} TeeShop. Tous droits réservés.</p>
-        </div>
-    </footer>
+    </div>
+
+    @include('partials.footer')
 
     @include('partials.cookie-banner')
 </body>
