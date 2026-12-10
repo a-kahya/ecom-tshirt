@@ -1408,3 +1408,32 @@ body {
     display: none;
   }
 }
+
+/* paiement et livraison (US10, US11) */
+.panier-paiement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.panier-paiement select {
+  padding: 10px;
+  color: #0b1f4d;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.panier-paiement fieldset label {
+  display: block;
+  padding: 3px 0;
+}
+
+.panier-paiement button {
+  padding: 14px;
+  font-weight: 700;
+  color: #0b1f4d;
+  background-color: #ffffff;
+  border-radius: 999px;
+  cursor: pointer;
+}

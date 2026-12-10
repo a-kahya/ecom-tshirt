@@ -100,8 +100,46 @@
 
                 <p class="panier-ticket-total">
                     <span>Total du panier</span>
-                    <strong>{{ number_format($total, 2, ',', ' ') }} €</strong>
+                    <strong id="total-a-payer" data-total="{{ $total }}">{{ number_format($total, 2, ',', ' ') }} €</strong>
                 </p>
+
+                {{-- Livraison (US11) et paiement (US10) --}}
+                <form method="POST" action="{{ route('paiement') }}" class="panier-paiement">
+                    @csrf
+
+                    <label for="livraison">Livraison</label>
+                    <select name="livraison" id="livraison" required>
+                        <option value="" data-prix="0">Choisir un livreur</option>
+                        @foreach ($livreurs as $code => $livreur)
+                            <option value="{{ $code }}" data-prix="{{ $livreur['prix'] }}">
+                                {{ $livreur['nom'] }} ({{ number_format($livreur['prix'], 2, ',', ' ') }} €)
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <fieldset>
+                        <legend>Moyen de paiement</legend>
+                        @foreach ($paiements as $code => $nom)
+                            <label>
+                                <input type="radio" name="paiement" value="{{ $code }}" required> {{ $nom }}
+                            </label>
+                        @endforeach
+                    </fieldset>
+
+                    @if ($errors->any())
+                        <p role="alert">{{ $errors->first() }}</p>
+                    @endif
+
+                    <button type="submit">Payer</button>
+                </form>
+
+                <script>
+                    document.getElementById('livraison').addEventListener('change', function () {
+                        const affichage = document.getElementById('total-a-payer');
+                        const total = Number(affichage.dataset.total) + Number(this.selectedOptions[0].dataset.prix);
+                        affichage.textContent = total.toFixed(2).replace('.', ',') + ' €';
+                    });
+                </script>
 
                 @guest
                     <p class="panier-invite">
