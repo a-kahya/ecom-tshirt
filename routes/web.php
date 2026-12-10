@@ -8,6 +8,20 @@ use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Validator;
 
+$livreurs = [
+    'bpost'   => ['nom' => 'Bpost', 'prix' => 5.50],
+    'mondial' => ['nom' => 'Mondial Relay', 'prix' => 4.50],
+    'dpd'     => ['nom' => 'DPD', 'prix' => 6.90],
+];
+
+$paiements = [
+    'paypal'    => 'PayPal',
+    'credit'    => 'Carte de crédit',
+    'debit'     => 'Carte de débit',
+    'virement'  => 'Virement bancaire',
+    'paysafe'   => 'Paysafecard',
+];
+
 // Page d'accueil (US1)
 Route::get('/', function () {
     $categories = Category::with('products')->get();
@@ -27,7 +41,7 @@ Route::get(
 
 
 // Panier (US8) : gardé en session (accessible aux visiteurs) sous la forme [id du produit => quantité]
-Route::get('/panier', function () {
+Route::get('/panier', function () use ($livreurs, $paiements) {
     $quantites = session('panier', []);
 
     $lignes = Product::with('category')->whereIn('id', array_keys($quantites))->get()
@@ -53,6 +67,8 @@ Route::get('/panier', function () {
         'total' => $lignes->sum('total'),
         'suggestions' => $suggestions,
         'categories' => Category::all(),
+        'livreurs' => $livreurs,
+        'paiements' => $paiements,
     ]);
 })->name('panier');
 
@@ -149,3 +165,33 @@ Route::post('/newsletter', function (Request $request) {
     return redirect(route('accueil') . '#newsletter')
         ->with('newsletter_succes', 'Merci ! Votre inscription a bien été prise en compte.');
 })->name('newsletter.envoyer');
+
+// Paiement (US10) et livraison (US11)
+Route::post('/paiement', function (Request $request) use ($livreurs, $paiements) {
+    $choix = $request->validate([
+        'livraison' => 'required|in:' . implode(',', array_keys($livreurs)),
+        'paiement' => 'required|in:' . implode(',', array_keys($paiements)),
+    ]);
+
+    $panier = session('panier', []);
+
+    if (empty($panier)) {
+        return redirect()->route('panier');
+    }
+
+    // Total recalculé côté serveur
+    $total = Product::whereIn('id', array_keys($panier))->get()
+        ->sum(fn (Product $product) => $product->prix * $panier[$product->id]);
+
+    $total += $livreurs[$choix['livraison']]['prix'];
+
+    // Paiement fictif : tous les moyens mènent à la Sandbox PayPal
+    return redirect()->away('https://www.sandbox.paypal.com/cgi-bin/webscr?' . http_build_query([
+        'cmd' => '_xclick',
+        'business' => 'sb-upx1554500324@business.example.com',
+        'item_name' => 'Commande TeeShop',
+        'amount' => number_format($total, 2, '.', ''),
+        'currency_code' => 'EUR',
+        'no_shipping' => 1,
+    ]));
+})->name('paiement');
