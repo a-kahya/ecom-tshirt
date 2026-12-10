@@ -8,20 +8,8 @@
     @vite('resources/js/app.js')
 </head>
 <body class="legal-page">
-
-    <header class="navbar">
-        <a href="{{ route('accueil') }}" class="logo">Tee<span>Shop</span></a>
-
-        <nav>
-            <ul class="nav-links">
-                @foreach ($categories as $category)
-                    <li><a href="{{ route('categorie', $category) }}">{{ $category->description }}</a></li>
-                @endforeach
-                @include('partials.compte')
-                <li><a href="{{ route('panier') }}" class="cart">Panier</a></li>
-            </ul>
-        </nav>
-    </header>
+@include('partials.bandeau')
+@include('partials.navbar')
 
     <main class="connexion">
         <h1 class="legal-titre">Mon profil</h1>
@@ -94,7 +82,7 @@
             <button type="submit" class="cookie-btn cookie-btn-accept connexion-btn">Enregistrer</button>
         </form>
     </main>
-
+@include('partials.newsletter')
     <footer class="footer">
         <div class="footer-bas">
             @include('partials.footer-legal')

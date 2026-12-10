@@ -5,6 +5,8 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\ProfilController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 // Page d'accueil (US1)
 Route::get('/', function () {
@@ -70,3 +72,27 @@ Route::middleware('auth')
         // PUT = mise à jour d'une ressource existante (le formulaire l'envoie avec @method('PUT'))
         Route::put('/profil', 'update')->name('profil.envoyer');
     });
+
+    // Inscription à la newsletter (formulaire de l'accueil)
+Route::post('/newsletter', function (Request $request) {
+    // Validation manuelle pour renvoyer les erreurs dans un "sac" nommé "newsletter"
+    $validateur = Validator::make($request->all(), [
+        'newsletter_email' => ['required', 'email'],
+        'newsletter_consentement' => ['accepted'],   // la case doit être cochée
+    ], [
+        'newsletter_email.required' => "L'adresse e-mail est obligatoire.",
+        'newsletter_email.email' => "L'adresse e-mail n'est pas valide.",
+        'newsletter_consentement.accepted' => 'Veuillez accepter la politique de confidentialité.',
+    ]);
+
+    // En cas d'erreur : retour sur l'accueil, au niveau de la section newsletter, avec la saisie conservée
+    if ($validateur->fails()) {
+        return redirect(route('accueil') . '#newsletter')
+            ->withErrors($validateur, 'newsletter')
+            ->withInput();
+    }
+
+    // Succès (l'adresse n'est pas encore enregistrée : voir la remarque ci-dessous)
+    return redirect(route('accueil') . '#newsletter')
+        ->with('newsletter_succes', 'Merci ! Votre inscription a bien été prise en compte.');
+})->name('newsletter.envoyer');
