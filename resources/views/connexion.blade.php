@@ -40,7 +40,7 @@
         </form>
         <p class="connexion-alt">Pas encore de compte ? <a href="{{ route('inscription') }}">S'inscrire</a></p>
     </main>
-    </div>
+</div>
 
     @include('partials.footer')
 

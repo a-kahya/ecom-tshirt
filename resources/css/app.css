@@ -705,6 +705,177 @@
   padding: 10px 12px;
   margin-bottom: 8px;
 }
+
+/* menu burger : caché sur grand écran */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;   /* invisible mais reste accessible au clavier */
+}
+
+.menu-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.menu-burger span {
+  width: 24px;
+  height: 3px;
+  background-color: #0b1f4d;
+  border-radius: 2px;
+}
+
+/* contour visible quand on navigue au clavier */
+.menu-toggle:focus-visible + .menu-burger {
+  outline: 2px solid #0b1f4d;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;                 /* le menu passe sous le logo et le burger */
+    padding: 12px 20px;
+  }
+
+  .menu-burger {
+    display: flex;                   /* le burger apparaît */
+  }
+
+  .nav-principale {
+    display: none;                   /* menu fermé par défaut */
+    width: 100%;
+  }
+
+  /* case cochée = menu ouvert */
+  .menu-toggle:checked ~ .nav-principale {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;          /* liens empilés verticalement */
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0 8px;
+  }
+}
+
+/* bandeau d'annonce (livraison, retours...) */
+.bandeau {
+  background-color: #0b1f4d;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.bandeau p {
+  margin: 0;
+}
+
+/* section newsletter */
+.newsletter {
+  background-color: #e6ecfa;
+  margin-top: 64px;
+}
+
+/* le pied de page se colle directement sous la newsletter (annule son margin-top de 64 px) */
+.newsletter + .footer {
+  margin-top: 0;
+}
+
+.newsletter-contenu {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.newsletter-titre {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0b1f4d;
+}
+
+.newsletter-texte {
+  margin: 8px 0 24px;
+  color: #4b5563;
+}
+
+.newsletter-ligne {
+  display: flex;
+  gap: 12px;
+}
+
+.newsletter-ligne input[type="email"] {
+  flex: 1;
+  padding: 14px 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #1f2937;
+  font: inherit;
+}
+
+.newsletter-btn {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #0b1f4d;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.newsletter-btn:hover {
+  opacity: 0.85;
+}
+
+.newsletter-consentement {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.newsletter-consentement input {
+  margin-top: 3px;
+}
+
+.newsletter-consentement a {
+  color: #0b1f4d;
+  text-decoration: underline;
+}
+
+.newsletter-succes {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #166534;
+}
+
+.newsletter-erreur {
+  margin-top: 12px;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+/* mobile : champ et bouton empilés */
+@media (max-width: 700px) {
+  .newsletter-ligne {
+    flex-direction: column;
+  }
+}
 /* panier (US8) */
 .panier-bandeau {
   background-color: #e8edf7;

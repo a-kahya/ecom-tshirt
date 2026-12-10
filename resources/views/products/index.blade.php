@@ -100,7 +100,8 @@
 </head>
 <body>
 
-    @include('partials.header')
+@include('partials.bandeau')
+@include('partials.header')
 
     <section class="hero hero-categorie">
         <div class="hero-contenu">
@@ -143,7 +144,7 @@
             </div>
         @endif
     </main>
-
+    @include('partials.newsletter')
     @include('partials.footer')
     @include('partials.cookie-banner')
 </body>

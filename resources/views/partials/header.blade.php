@@ -4,6 +4,16 @@
 <header class="navbar">
     <a href="{{ route('accueil') }}" class="logo">Tee<span>Shop</span></a>
 
+    {{-- Case cachée : son état (cochée / non cochée) ouvre ou ferme le menu, sans JavaScript --}}
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+    {{-- Bouton burger : cliquer sur ce label coche ou décoche la case ci-dessus --}}
+    <label for="menu-toggle" class="menu-burger" aria-label="Ouvrir ou fermer le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
     <nav class="nav-principale">
         <ul class="nav-links">
             @foreach ($categories as $cat)

@@ -8,8 +8,8 @@
     @vite('resources/js/app.js')
 </head>
 <body>
-
-    @include('partials.header')
+@include('partials.bandeau')
+@include('partials.header')
 
 @if ($featured)
     <section class="hero">
@@ -56,7 +56,7 @@
         @endif
     @endforeach
 </main>
-
+@include('partials.newsletter')
     @include('partials.footer')
     @include('partials.cookie-banner')
 </body>

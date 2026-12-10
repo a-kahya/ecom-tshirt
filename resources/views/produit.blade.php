@@ -136,7 +136,8 @@
 </head>
 <body>
 
-    @include('partials.header')
+@include('partials.bandeau')
+@include('partials.header')
 
     <main class="categories">
         <nav class="fil-ariane" aria-label="Fil d'Ariane">
